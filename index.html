@@ -1,0 +1,2281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Espanhol — Aula 4: El Tiempo / La Hora</title>
+
+<style>
+/* =========================================================
+   0) VARIÁVEIS (padrão Falange)
+   ========================================================= */
+:root{
+  --paper:#f3f4df;
+  --blue:#3aa0e6;
+  --violet:#9b59b6;
+  --red:#d94b3a;
+}
+
+*{ box-sizing:border-box; }
+
+/* =========================================================
+   1) BODY / CENTRALIZAÇÃO (igual padrão das suas apostilas)
+   ========================================================= */
+body{
+  margin:0;
+
+  /* FUNDO DA APOSTILA INTEIRA */
+  background-image: url("fundo-español.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  font-family: Arial, Helvetica, sans-serif;
+  padding:10px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  overflow-x:auto;
+  overflow-y:auto;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:white;
+  opacity:0.75;
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* =========================================================
+   2) WRAP
+   ========================================================= */
+.wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  padding-bottom:18px;
+}
+
+/* =========================================================
+   3) PÁGINA (LANDSCAPE - mantém seu padrão)
+   - OBS: na Aula 2 você usou 297mm x 280mm. Mantive igual.
+   ========================================================= */
+.page{
+  width:297mm;
+  height:280mm;
+  background: var(--paper);
+  position:relative;
+  overflow:hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  display:block;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   4) ÁREA ÚTIL (MARGENS INTERNAS) — ESSENCIAL
+   ========================================================= */
+.content{
+  position:absolute;
+  left:18mm;
+  right:18mm;
+  top:16mm;
+  bottom:18mm;
+}
+
+
+
+/* =========================================================
+   6) TÍTULO / CABEÇALHO (padrão)
+   ========================================================= */
+.titleRow{
+  margin-top:6px;
+  display:grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items:center;
+  column-gap:10px;
+}
+.bncc{
+  font-weight:700;
+  font-size:10pt;
+  color:#000;
+  text-align:right;
+}
+.centerTitle{
+  color: var(--violet);
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:0.8px;
+  font-size:11pt;
+  text-align:center;
+}
+.bars{
+  margin-top:5px;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+}
+.bar{
+  height:7px;
+  background: var(--blue);
+  border-radius:2px;
+}
+/* =========================================================
+   ✅ PÁGINA 3 — VÍDEO EM LARGURA TOTAL (2 COLUNAS)
+   ========================================================= */
+.span2{
+  grid-column: 1 / -1; /* ocupa as duas colunas do grid .cols */
+}
+
+.videoFrame{
+  margin-top:5px;
+  border:3px solid rgba(0,0,0,.55);
+  border-radius:14px;
+  overflow:hidden;
+  background:#fff;
+}
+
+.videoEl{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height: 108mm; /* controle para não estourar a página */
+}
+
+/* =========================================================
+   7) COLUNAS / CARDS
+   ========================================================= */
+.cols{
+  margin-top:8px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+}
+
+.card{
+  background:#fff;
+  border:2px dotted var(--violet);
+  border-radius:12px;
+  padding:8px;
+}
+.cardTitle{
+  font-weight:900;
+  text-align:center;
+  font-size:10pt;
+  margin-bottom:6px;
+  color:#4a148c;
+  letter-spacing:.2px;
+}
+.hint{
+  font-size:9pt;
+  line-height:1.2;
+  color:#111;
+  text-align:center;
+}
+
+.controls{
+  margin-top:6px;
+  display:flex;
+  gap:6px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.ctrlBtn{
+  border:2px solid rgba(0,0,0,.55);
+  background:#fff;
+  border-radius:999px;
+  padding:5px 9px;
+  font-weight:900;
+  font-size:9pt;
+  cursor:pointer;
+}
+
+.speakPanel{
+  margin-top:6px;
+  border:2px dashed rgba(0,0,0,.55);
+  border-radius:12px;
+  padding:7px;
+  background: rgba(58,160,230,.08);
+}
+.speakBig{
+  font-weight:900;
+  font-size:13pt;
+  text-align:center;
+  color:#0b2b4a;
+  margin-bottom:4px;
+  line-height:1.05;
+}
+.speakSmall{
+  font-size:9pt;
+  color:#111;
+  text-align:center;
+  line-height:1.2;
+}
+
+.actText{
+  font-size:8.8pt;
+  line-height:1.2;
+  text-align:justify;
+  margin:0;
+}
+
+.gridImgWrap{
+  margin-top:6px;
+  border:3px solid rgba(0,0,0,.65);
+  border-radius:10px;
+  overflow:hidden;
+  background:#fff;
+}
+.gridImg{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+/* =========================================================
+   8) INPUTS / VALIDAÇÃO
+   ========================================================= */
+.answers{
+  margin-top:6px;
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:6px;
+}
+.tag{
+  background: rgba(58,160,230,.12);
+  border:2px solid rgba(0,0,0,.25);
+  border-radius:999px;
+  padding:2px 8px;
+  font-size:8.5pt;
+  font-weight:900;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.ansRow{
+  display:grid;
+  grid-template-columns: auto 1fr auto;
+  gap:6px;
+  align-items:center;
+}
+.answerInput{
+  height:28px;
+  padding:0 10px;
+  border:2px solid rgba(0,0,0,.35);
+  border-radius:10px;
+  font-weight:900;
+  text-transform: uppercase;
+  outline:none;
+  width:100%;
+}
+.answerBtn{
+  height:28px;
+  padding:0 12px;
+  border:2px solid rgba(0,0,0,.45);
+  border-radius:999px;
+  font-weight:900;
+  cursor:pointer;
+  background:#fff;
+}
+.answerMsg{
+  margin-top:2px;
+  font-size:8.6pt;
+  font-weight:900;
+  text-align:left;
+  padding-left:2px;
+}
+.is-wrong .answerInput{ border-color:#d94b3a; color:#d94b3a; }
+.is-right .answerInput{ border-color:#3aa0e6; color:#3aa0e6; background: rgba(58,160,230,.08); }
+.is-right .answerBtn{ opacity:.55; pointer-events:none; }
+.is-right .tag{ border-color:#3aa0e6; }
+
+/* tags numeradas (para atividades tipo 1..N) */
+.trTag{
+  background: rgba(155,89,182,.10);
+  border:2px solid rgba(0,0,0,.18);
+  border-radius:999px;
+  padding:2px 8px;
+  font-size:8.5pt;
+  font-weight:900;
+  white-space:nowrap;
+  text-align:center;
+}
+/* =========================================================
+   ✅ ATIVIDADE 3 — RESPOSTAS EM 2 COLUNAS 
+   ========================================================= */
+.answers.twoCols{
+  display:grid;
+  grid-template-columns: 1fr 1fr; /* duas colunas iguais */
+  gap:10px;
+}
+
+/* garante que cada questão fique inteira */
+.answers.twoCols > div{
+  break-inside: avoid;
+}
+
+/* =========================================================
+   9) REGISTRO + CERTIFICADO (padrão)
+   ========================================================= */
+#studentRegister{
+  width: min(520px, calc(100vw - 24px));
+  margin: 14px auto 10px auto;
+  background:#fff;
+  border:3px solid var(--blue);
+  border-radius:14px;
+  padding:14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+#studentRegister .regTitle{
+  font-weight:900;
+  text-align:center;
+  color: var(--violet);
+  letter-spacing:.4px;
+  margin-bottom:10px;
+}
+#studentRegister .regRow{
+  display:grid;
+  grid-template-columns: 92px 1fr;
+  gap:8px;
+  align-items:center;
+  margin-bottom:8px;
+}
+#studentRegister .regLabel{
+  font-weight:900;
+  font-size:9.5pt;
+  color:#111;
+  text-align:right;
+}
+#studentRegister .regInput{
+  height:34px;
+  padding:0 10px;
+  border:2px solid rgba(0,0,0,.35);
+  border-radius:10px;
+  font-weight:900;
+  outline:none;
+}
+#studentRegister .regBtn{
+  width:100%;
+  height:38px;
+  border:none;
+  border-radius:12px;
+  font-weight:900;
+  cursor:pointer;
+  background: var(--blue);
+  color:#fff;
+  letter-spacing:.4px;
+}
+#studentRegister .regHint{
+  margin-top:8px;
+  font-size:9pt;
+  text-align:center;
+  color:#111;
+}
+
+#certOverlay{
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index: 9999;
+  padding: 18px;
+}
+#certCard{
+  width: min(820px, 100%);
+  background: var(--paper);
+  border: 6px solid var(--blue);
+  border-radius: 18px;
+  box-shadow: 0 18px 55px rgba(0,0,0,.35);
+  padding: 18px;
+}
+#certInner{
+  background:#fff;
+  border: 3px dotted var(--violet);
+  border-radius: 14px;
+  padding: 18px 18px 14px 18px;
+  text-align:center;
+}
+#certTitle{
+  font-weight:900;
+  color: var(--violet);
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  font-size: 16pt;
+  margin: 2px 0 8px 0;
+}
+#certSub{
+  font-weight:900;
+  color:#111;
+  margin: 0 0 10px 0;
+}
+#certName{
+  font-weight:900;
+  font-size: 16pt;
+  color:#111;
+  margin: 4px 0 10px 0;
+}
+#certMeta{
+  font-size: 11pt;
+  color:#111;
+  line-height:1.35;
+}
+#certBtns{
+  margin-top: 14px;
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+.certBtn{
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 2px solid rgba(0,0,0,.45);
+  background:#fff;
+  font-weight:900;
+  cursor:pointer;
+}
+.certBtnPrimary{
+  background: var(--blue);
+  color:#fff;
+  border-color: transparent;
+}
+
+/* =========================================================
+   10) IMPRESSÃO: SÓ O CERTIFICADO
+   ========================================================= */
+@media print{
+  *{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body *{ visibility: hidden !important; }
+  #certOverlay, #certOverlay *{ visibility: visible !important; }
+  #certOverlay{
+    position:absolute !important;
+    inset:0 !important;
+    background:#fff !important;
+    display:block !important;
+    padding:0 !important;
+  }
+  #certCard{ box-shadow:none !important; border:0 !important; margin:0 auto !important; }
+  @page{ size:A4 landscape; margin:0; }
+}
+/* =========================================================
+   ✅ PAGE 1 — RELÓGIO INTERATIVO 
+   - Ponteiros ajustáveis + overlay com narrador
+   ========================================================= */
+
+/* Relógio (card) */
+.clockWrap{
+  margin-top:10px;
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:10px;
+}
+
+.clockBoard{
+  background:#fff;
+  border:2px solid rgba(0,0,0,.20);
+  border-radius:14px;
+  padding:10px;
+}
+
+.clockFace{
+  width:100%;
+  aspect-ratio: 1 / 1;
+  max-height: 160mm; /* controla tamanho dentro da página */
+  margin:0 auto;
+  display:block;
+}
+
+.clockControls{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:10px;
+  align-items:center;
+}
+
+.clockCtrl{
+  background: rgba(58,160,230,.08);
+  border:2px dashed rgba(0,0,0,.25);
+  border-radius:12px;
+  padding:8px;
+}
+.clockCtrl label{
+  display:block;
+  font-weight:900;
+  font-size:9pt;
+  margin-bottom:6px;
+  color:#111;
+}
+.clockCtrl input[type="range"]{
+  width:100%;
+}
+
+.clockBtnRow{
+  margin-top:8px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.bigBtn{
+  height:34px;
+  padding:0 14px;
+  border-radius:999px;
+  border:2px solid rgba(0,0,0,.45);
+  font-weight:900;
+  cursor:pointer;
+  background:#fff;
+}
+.bigBtnPrimary{
+  background: var(--blue);
+  color:#fff;
+  border-color: transparent;
+}
+
+/* =========================================================
+   OVERLAY CENTRAL (sobre 2 colunas)
+   ========================================================= */
+#clockOverlay{
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,.58);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index: 9998;
+  padding:18px;
+}
+
+#clockCard{
+  width: min(1100px, 96vw); /* “pega as duas colunas” */
+  background: var(--paper);
+  border: 6px solid var(--violet);
+  border-radius: 18px;
+  box-shadow: 0 18px 55px rgba(0,0,0,.38);
+  padding: 14px;
+}
+
+#clockInner{
+  background:#fff;
+  border: 3px dotted var(--blue);
+  border-radius: 14px;
+  padding: 16px;
+  text-align:center;
+}
+
+#clockTitle{
+  font-weight:900;
+  font-size: 14pt;
+  color: var(--violet);
+  text-transform: uppercase;
+  letter-spacing:.6px;
+  margin: 0 0 8px 0;
+}
+#clockTextES{
+  font-weight:900;
+  font-size: 18pt;
+  color:#111;
+  margin: 0 0 6px 0;
+}
+#clockTextPT{
+  font-weight:900;
+  font-size: 11pt;
+  color:#111;
+  margin: 0;
+  opacity:.9;
+}
+
+#clockTextESAlt{
+  font-weight:900;
+  font-size: 12pt;
+  color:#111;
+  margin: 4px 0 10px 0;
+  opacity:.72;
+}
+
+/* ===== Seletor de forma (Y / MENOS) ===== */
+.clockModeRow{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin: 8px 0 6px 0;
+}
+.clockModeBtn{
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid rgba(0,0,0,.30);
+  background: rgba(255,255,255,.9);
+  font-weight: 900;
+  cursor:pointer;
+}
+.clockModeBtn.active{
+  border-color: rgba(0,0,0,.55);
+  background: rgba(58,160,230,.18);
+}
+.clockModeHint{
+  font-size: 9.5pt;
+  font-weight: 800;
+  color:#111;
+  opacity:.86;
+  margin: 0 0 10px 0;
+}
+
+#clockBtns{
+  margin-top: 14px;
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.clockBtn{
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 2px solid rgba(0,0,0,.45);
+  background:#fff;
+  font-weight: 900;
+  cursor:pointer;
+}
+.clockBtnPrimary{
+  background: var(--blue);
+  color:#fff;
+  border-color: transparent;
+}
+/* =========================================================
+   ♿ MODO BAIXA VISÃO + ANTI-CORTE UNIVERSAL
+   Funciona em: iPhone, Android, Tablet, Desktop
+========================================================= */
+
+/* Nunca esconder overflow */
+html, body{
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:auto;
+}
+
+/* Imagens nunca estouram */
+img, video, iframe, canvas{
+  max-width:100%;
+  height:auto;
+}
+
+/* ---------- RESPONSIVO AUTOMÁTICO (CELULAR) ---------- */
+@media (max-width: 1024px){
+
+  body{
+    padding:10px;
+  }
+
+  .page{
+    width:min(297mm, 98vw);
+    max-width:98vw;
+    height:auto;            /* nunca corta embaixo */
+    min-height:unset;
+    overflow:visible;       /* nunca corta lateral */
+  }
+
+  .content{
+    position:relative !important;
+    left:auto !important;
+    right:auto !important;
+    top:auto !important;
+    bottom:auto !important;
+    padding:14px;
+  }
+
+  /* Se tiver grid 2 colunas */
+  .cols{
+    grid-template-columns:1fr !important;
+  }
+}
+
+/* ---------- BAIXA VISÃO ---------- */
+body.lowVision{
+  font-size:140%;
+  overflow-x:auto;
+  overflow-y:auto;
+}
+
+body.lowVision .page{
+  width:min(297mm, 98vw);
+  max-width:98vw;
+  height:auto;
+  overflow:visible;
+}
+
+body.lowVision .content{
+  position:relative !important;
+  left:auto !important;
+  right:auto !important;
+  top:auto !important;
+  bottom:auto !important;
+  padding:16px;
+}
+
+body.lowVision .cols{
+  grid-template-columns:1fr !important;
+}
+
+/* Botões maiores */
+body.lowVision button{
+  font-size:1.1em;
+  padding:12px 16px;
+}
+
+/* Inputs maiores */
+body.lowVision input,
+body.lowVision textarea{
+  font-size:1.1em;
+  padding:10px;
+}
+</style>
+</head>
+
+<body>
+<div style="
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  z-index:999999;
+">
+  <button onclick="toggleLowVision()"
+    style="
+      padding:12px 16px;
+      border-radius:14px;
+      border:none;
+      font-weight:bold;
+      background:#111;
+      color:white;
+      cursor:pointer;">
+    👁️ Baixa Visão
+  </button>
+</div>
+<!-- =====================================================
+     ✅ 0) REGISTRO DO ALUNO (ANTES DE TUDO)
+     - Mantenha igual ao padrão Falange
+     ===================================================== -->
+<div id="studentRegister" aria-label="Registro do aluno">
+  <div class="regTitle">REGISTRO DO ALUNO</div>
+
+  <div class="regRow">
+    <div class="regLabel">NOME:</div>
+    <input id="studentName" class="regInput" autocomplete="off" placeholder="Digite o nome do aluno">
+  </div>
+
+  <div class="regRow">
+    <div class="regLabel">TURMA:</div>
+    <input id="studentClass" class="regInput" autocomplete="off" placeholder="Ex.: Ensino Médio">
+  </div>
+
+  <div class="regRow">
+    <div class="regLabel">ESCOLA:</div>
+    <input id="studentSchool" class="regInput" autocomplete="off" placeholder="Nome da escola">
+  </div>
+
+  <button class="regBtn" type="button" onclick="saveStudent()">INICIAR ATIVIDADES</button>
+  <div class="regHint">Preencha os dados e clique em <b>INICIAR</b>.</div>
+</div>
+
+<!-- =====================================================
+     ✅ 1) CERTIFICADO (APARECE AUTOMÁTICO NO FINAL)
+     ===================================================== -->
+<div id="certOverlay" aria-label="Certificado de conclusão">
+  <div id="certCard">
+    <div id="certInner">
+      <div id="certTitle">Certificado de Conclusão</div>
+      <div id="certSub">Espanhol — Aula 4 • El Tiempo / La Hora</div>
+
+      <div style="margin-top:10px; font-size:11pt; color:#111;">
+        Certificamos que
+      </div>
+      <div id="certName">—</div>
+
+      <div id="certMeta">
+        Turma: <b id="certTurma">—</b><br>
+        Escola: <b id="certEscola">—</b><br><br>
+        Concluiu todas as atividades desta apostila.<br><br>
+        Data: <b id="certData">—</b> • Hora: <b id="certHora">—</b>
+      </div>
+
+      <div id="certBtns">
+        <button class="certBtn" type="button" onclick="closeCertificate()">FECHAR</button>
+        <button class="certBtn certBtnPrimary" type="button" onclick="window.print()">IMPRIMIR</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- =====================================================
+     ✅ OVERLAY DO RELÓGIO (central sobre 2 colunas)
+     ===================================================== -->
+<div id="clockOverlay" aria-label="Hora em espanhol (overlay)">
+  <div id="clockCard">
+    <div id="clockInner">
+
+      <!-- ===== INÍCIO: TÍTULO DO OVERLAY ===== -->
+      <div id="clockTitle">La hora en español</div>
+      <!-- ===== FIM: TÍTULO DO OVERLAY ===== -->
+
+      <!-- ===== INÍCIO: SELETOR DE FORMA (Y / MENOS) ===== -->
+      <div class="clockModeRow" aria-label="Escolha a forma de dizer a hora">
+        <button class="clockModeBtn" id="modeY" type="button" onclick="setClockMode('Y')">FORMA “Y”</button>
+        <button class="clockModeBtn" id="modeMENOS" type="button" onclick="setClockMode('MENOS')">FORMA “MENOS”</button>
+      </div>
+      <div class="clockModeHint">
+        Dica: a forma <b>MENOS</b> é comum quando os minutos passam de 30 (ex.: 2:45 → “las tres menos cuarto”).
+      </div>
+      <!-- ===== FIM: SELETOR DE FORMA (Y / MENOS) ===== -->
+
+      <!-- ===== INÍCIO: FRASE EM ESPANHOL (FORMA SELECIONADA) ===== -->
+      <div id="clockTextES">—</div>
+      <!-- ===== FIM: FRASE EM ESPANHOL (FORMA SELECIONADA) ===== -->
+
+      <!-- ===== INÍCIO: OUTRA FORMA (ALTERNATIVA) ===== -->
+      <div id="clockTextESAlt">—</div>
+      <!-- ===== FIM: OUTRA FORMA (ALTERNATIVA) ===== -->
+
+      <!-- ===== INÍCIO: APOIO EM PORTUGUÊS (RESUMO) ===== -->
+      <div id="clockTextPT">—</div>
+      <!-- ===== FIM: APOIO EM PORTUGUÊS (RESUMO) ===== -->
+
+      <!-- ===== INÍCIO: BOTÕES ===== -->
+      <div id="clockBtns">
+        <button class="clockBtn" type="button" onclick="closeClockOverlay()">VOLTAR</button>
+        <button class="clockBtn clockBtnPrimary" type="button" onclick="repeatClock()">REPETIR 🔊</button>
+      </div>
+      <!-- ===== FIM: BOTÕES ===== -->
+
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================
+     ✅ 2) “LIVRO” (AS PÁGINAS) — COMEÇA OCULTO
+     ===================================================== -->
+<div class="wrap" id="book" style="display:none;">
+
+  <!-- =====================================================
+       ✅✅✅ PÁGINA 1 — ATIVIDADE 1 (ÁUDIO + ESCREVER)
+       ===================================================== -->
+  <!-- ===== INÍCIO PÁGINA 1 ===== -->
+  <section class="page" aria-label="Página 1 — Ouça e escreva a hora">
+    <div class="content">
+
+      <div class="titleRow">
+        <div class="bncc" style="padding-right:26mm;">AULA 4</div>
+        <div class="centerTitle">El Tiempo — La Hora</div>
+        <div class="bncc" style="padding-right:2mm;">ESPAÑOL</div>
+      </div>
+
+      <div class="bars">
+        <div class="bar"></div><div style="width:12px;"></div><div class="bar"></div>
+      </div>
+
+      <div class="cols">
+
+        <!-- =========================
+     (A) ESQUERDA — RELÓGIO INTERATIVO (NOVO)
+     ========================= -->
+<div>
+  <div class="card">
+    <div class="cardTitle">RELÓGIO INTERATIVO — COLOQUE OS PONTEIROS ⏰</div>
+
+    <p class="actText">
+      Ajuste a <b>HORA</b> e os <b>MINUTOS</b>. Depois clique em <b>VER HORA</b>.
+      Vai aparecer uma caixa no meio e o narrador fala em espanhol.
+    </p>
+
+    <!-- ===== INÍCIO ATIVIDADE 0 (RELÓGIO INTERATIVO) ===== -->
+    <div class="clockWrap">
+
+      <div class="clockBoard">
+        <!-- RELÓGIO (SVG) — não depende de imagem -->
+        <svg class="clockFace" viewBox="0 0 200 200" aria-label="Relógio interativo">
+          <!-- aro -->
+          <circle cx="100" cy="100" r="92" fill="#fff" stroke="rgba(0,0,0,.6)" stroke-width="6"/>
+          <circle cx="100" cy="100" r="84" fill="rgba(58,160,230,.05)" stroke="rgba(0,0,0,.18)" stroke-width="2"/>
+
+          <!-- marcações 12 / 3 / 6 / 9 -->
+          <text x="100" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#111">12</text>
+          <text x="162" y="106" text-anchor="middle" font-size="16" font-weight="900" fill="#111">3</text>
+          <text x="100" y="176" text-anchor="middle" font-size="16" font-weight="900" fill="#111">6</text>
+          <text x="38" y="106" text-anchor="middle" font-size="16" font-weight="900" fill="#111">9</text>
+
+          <!-- pontinhos -->
+          <g opacity="0.35">
+            <circle cx="100" cy="16" r="2" fill="#111"/>
+            <circle cx="184" cy="100" r="2" fill="#111"/>
+            <circle cx="100" cy="184" r="2" fill="#111"/>
+            <circle cx="16" cy="100" r="2" fill="#111"/>
+          </g>
+
+          <!-- ponteiro minuto -->
+          <g id="minHand" transform="rotate(0 100 100)">
+            <line x1="100" y1="100" x2="100" y2="26" stroke="#3aa0e6" stroke-width="6" stroke-linecap="round"/>
+          </g>
+
+          <!-- ponteiro hora -->
+          <g id="hourHand" transform="rotate(0 100 100)">
+            <line x1="100" y1="100" x2="100" y2="48" stroke="#9b59b6" stroke-width="8" stroke-linecap="round"/>
+          </g>
+
+          <!-- centro -->
+          <circle cx="100" cy="100" r="6" fill="#111"/>
+        </svg>
+
+        <!-- CONTROLES (fáceis) -->
+        <div class="clockControls" style="margin-top:10px;">
+          <div class="clockCtrl">
+            <label>HORA (0–23)</label>
+            <input id="clkHour" type="range" min="0" max="23" value="7" step="1" oninput="updateClockFromSliders()">
+            <div class="hint" style="margin-top:6px;">
+              Valor: <b id="clkHourTxt">07</b>
+            </div>
+          </div>
+
+          <div class="clockCtrl">
+            <label>MINUTOS (0–59)</label>
+            <input id="clkMin" type="range" min="0" max="59" value="0" step="1" oninput="updateClockFromSliders()">
+            <div class="hint" style="margin-top:6px;">
+              Valor: <b id="clkMinTxt">00</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="clockBtnRow">
+          <button class="bigBtn" type="button" onclick="setClockNow()">AGORA</button>
+          <button class="bigBtn bigBtnPrimary" type="button" onclick="showClockSpeak()">VER HORA</button>
+          <button class="bigBtn" type="button" onclick="stopVoice()">PARAR 🔇</button>
+        </div>
+
+        <div class="hint" style="margin-top:8px;">
+          Dica: primeiro treine <b>hora cheia</b>. Depois teste com minutos.
+        </div>
+      </div>
+
+    </div>
+    <!-- ===== FIM ATIVIDADE 0 (RELÓGIO INTERATIVO) ===== -->
+
+  </div>
+</div>
+
+
+<!-- =========================
+     (B) DIREITA — ATIVIDADE 1 (ÁUDIOS)
+     Objetivo: o aluno clica no áudio e escreve a hora em espanhol
+     ========================= -->
+<div>
+  <div class="card">
+
+    <!-- ===== INÍCIO: TÍTULO DA ATIVIDADE ===== -->
+    <div class="cardTitle">ATIVIDADE 1 — OUÇA E ESCREVA (SEM MEDO) 🎧</div>
+    <!-- ===== FIM: TÍTULO DA ATIVIDADE ===== -->
+
+    <!-- ===== INÍCIO: INSTRUÇÕES ===== -->
+    <p class="actText">
+      Clique no áudio e responda:<br>
+      <b>¿Qué hora es?</b> ➜ escreva a hora em espanhol.<br>
+      <span style="color:var(--red); font-weight:900;">:</span> pode escrever <b>sem acento</b>.
+      Ex.: <b>SON LAS TRES</b> • <b>ES LA UNA</b> • <b>ES LA MEDIANOCHE</b>
+    </p>
+    <!-- ===== FIM: INSTRUÇÕES ===== -->
+
+    <!-- =====================================================
+         INÍCIO: LISTA DE QUESTÕES (8 ÁUDIOS)
+         - Cada bloco tem: botão ▶ + input + botão OK + player mp3 + mensagem
+         - IDs seguem o padrão: boxA1..boxA8 / inpA1..inpA8 / msgA1..msgA8 / a1..a8
+         ===================================================== -->
+    <div class="answers" aria-label="Atividade 1 — áudios (¿Qué hora es?)">
+
+      <!-- =========================
+           QUESTÃO 1 — ÁUDIO 00:30
+           Arquivo: 00_30.mp3
+           ========================= -->
+      <div id="boxA1">
+        <div class="ansRow">
+          <button class="tag" type="button" onclick="playAudio(1)">▶ ÁUDIO 1</button>
+
+          <!-- Resposta do aluno (texto em espanhol) -->
+          <input id="inpA1" class="answerInput" autocomplete="off"
+                 >
+
+          <button class="answerBtn" type="button" onclick="checkAudio(1)">OK</button>
+        </div>
+
+        <!-- Player do áudio (a questão) -->
+        <audio id="a1" src="00_30.mp3"></audio>
+
+        <!-- Feedback (certo/errado) -->
+        <div class="answerMsg" id="msgA1"></div>
+      </div>
+
+      <!-- =========================
+           QUESTÃO 2 — ÁUDIO 03:28
+           Arquivo: 3_28.mp3
+           ========================= -->
+      <div id="boxA2">
+        <div class="ansRow">
+          <button class="tag" type="button" onclick="playAudio(2)">▶ ÁUDIO 2</button>
+          <input id="inpA2" class="answerInput" autocomplete="off"
+                 >
+          <button class="answerBtn" type="button" onclick="checkAudio(2)">OK</button>
+        </div>
+        <audio id="a2" src="3_28.mp3"></audio>
+        <div class="answerMsg" id="msgA2"></div>
+      </div>
+
+      <!-- =========================
+           QUESTÃO 3 — ÁUDIO 07:58
+           Arquivo: 7_58.mp3
+           ========================= -->
+      <div id="boxA3">
+        <div class="ansRow">
+          <button class="tag" type="button" onclick="playAudio(3)">▶ ÁUDIO 3</button>
+          <input id="inpA3" class="answerInput" autocomplete="off"
+                 >
+          <button class="answerBtn" type="button" onclick="checkAudio(3)">OK</button>
+        </div>
+        <audio id="a3" src="7_58.mp3"></audio>
+        <div class="answerMsg" id="msgA3"></div>
+      </div>
+
+      <!-- =========================
+           QUESTÃO 4 — ÁUDIO 10:37
+           Arquivo: 10_37.mp3
+           ========================= -->
+      <div id="boxA4">
+        <div class="ansRow">
+          <button class="tag" type="button" onclick="playAudio(4)">▶ ÁUDIO 4</button>
+          <input id="inpA4" class="answerInput" autocomplete="off"
+                 >
+          <button class="answerBtn" type="button" onclick="checkAudio(4)">OK</button>
+        </div>
+        <audio id="a4" src="10_37.mp3"></audio>
+        <div class="answerMsg" id="msgA4"></div>
+      </div>
+
+      <!-- =========================
+           QUESTÃO 5 — ÁUDIO 12:45
+           Arquivo: 12_45.mp3
+           ========================= -->
+      <div id="boxA5">
+        <div class="ansRow">
+          <button class="tag" type="button" onclick="playAudio(5)">▶ ÁUDIO 5</button>
+          <input id="inpA5" class="answerInput" autocomplete="off"
+                 >
+          <button class="answerBtn" type="button" onclick="checkAudio(5)">OK</button>
+        </div>
+        <audio id="a5" src="12_45.mp3"></audio>
+        <div class="answerMsg" id="msgA5"></div>
+      </div>
+
+      <!-- =========================
+           QUESTÃO 6 — ÁUDIO 16:18
+           Arquivo: 16_18.mp3
+           ========================= -->
+      <div id="boxA6">
+        <div class="ansRow">
+          <button class="tag" type="button" onclick="playAudio(6)">▶ ÁUDIO 6</button>
+          <input id="inpA6" class="answerInput" autocomplete="off"
+                 >
+          <button class="answerBtn" type="button" onclick="checkAudio(6)">OK</button>
+        </div>
+        <audio id="a6" src="16_18.mp3"></audio>
+        <div class="answerMsg" id="msgA6"></div>
+      </div>
+
+      <!-- =========================
+           QUESTÃO 7 — ÁUDIO 19:00
+           Arquivo: 19_00.mp3
+           ========================= -->
+      <div id="boxA7">
+        <div class="ansRow">
+          <button class="tag" type="button" onclick="playAudio(7)">▶ ÁUDIO 7</button>
+          <input id="inpA7" class="answerInput" autocomplete="off"
+                 >
+          <button class="answerBtn" type="button" onclick="checkAudio(7)">OK</button>
+        </div>
+        <audio id="a7" src="19_00.mp3"></audio>
+        <div class="answerMsg" id="msgA7"></div>
+      </div>
+
+      <!-- =========================
+           QUESTÃO 8 — ÁUDIO 21:43
+           Arquivo: 21_43.mp3
+           ========================= -->
+      <div id="boxA8">
+        <div class="ansRow">
+          <button class="tag" type="button" onclick="playAudio(8)">▶ ÁUDIO 8</button>
+          <input id="inpA8" class="answerInput" autocomplete="off"
+                 >
+          <button class="answerBtn" type="button" onclick="checkAudio(8)">OK</button>
+        </div>
+        <audio id="a8" src="21_43.mp3"></audio>
+        <div class="answerMsg" id="msgA8"></div>
+      </div>
+
+    </div>
+    <!-- =====================================================
+         FIM: LISTA DE QUESTÕES (8 ÁUDIOS)
+         ===================================================== -->
+
+    <!-- ===== INÍCIO: DICA FINAL ===== -->
+    <div class="hint" style="margin-top:10px;">
+      💡 Dica: se errar, ouça de novo e tente escrever devagar.
+    </div>
+    <!-- ===== FIM: DICA FINAL ===== -->
+
+  </div>
+</div>
+<!-- =========================
+     FIM (B) DIREITA — ATIVIDADE 1 (ÁUDIOS)
+     ========================= -->
+
+  </section>
+  <!-- ===== FIM PÁGINA 1 ===== -->
+
+
+<!-- =====================================================
+     ✅✅✅ PÁGINA 2 — ATIVIDADE 2 (LEITURA + A/B/C)
+     ===================================================== -->
+<!-- ===== INÍCIO PÁGINA 2 ===== -->
+<section class="page" aria-label="Página 2 — Leitura e escolha">
+  <div class="content">
+
+    <!-- ===== CABEÇALHO ===== -->
+    <div class="titleRow">
+      <div class="bncc" style="padding-right:26mm;">AULA 3</div>
+      <div class="centerTitle">ATIVIDADE 2 — LEIA E ESCOLHA</div>
+      <div class="bncc" style="padding-right:2mm;"></div>
+    </div>
+
+    <div class="bars">
+      <div class="bar"></div><div style="width:12px;"></div><div class="bar"></div>
+    </div>
+
+    <!-- ===== INÍCIO COLUNAS ===== -->
+    <div class="cols">
+
+     <!-- =========================
+     (A) ESQUERDA — LEITURA GUIADA (ROTINA EM ESPANHOL)
+     Texto-base para perguntas 
+     ========================= -->
+
+<!-- 🧠 INÍCIO TEXTO — MI RUTINA (EN ESPAÑOL) -->
+<div>
+  <div class="card">
+
+    <div class="cardTitle">🌞 LECTURA GUIADA — MI RUTINA DIARIA</div>
+
+    <p class="actText" style="line-height:1.65; font-size:11pt;">
+
+      Me llamo <span style="color:#9b59b6; font-weight:900;">Juan</span>  
+      y esta es mi <span style="color:#3aa0e6; font-weight:900;">rutina diaria</span>.
+      Leo <span style="color:#2c3e50; font-weight:900;">despacio</span>  
+      y miro la <span style="color:#d94b3a; font-weight:900;">hora</span> todo el tiempo.
+      <br><br>
+
+      🌅 <span style="color:#f39c12; font-weight:900;">Por la mañana</span>,  
+      <span style="color:#16a085; font-weight:900;">me despierto</span>  
+      a las <span style="color:#2980b9; font-weight:900;">ocho y media</span>.
+      Después, <span style="color:#16a085; font-weight:900;">me levanto</span>  
+      y <span style="color:#16a085; font-weight:900;">voy al baño</span>.
+      <br><br>
+
+      🚿 A las <span style="color:#2980b9; font-weight:900;">nueve y cuarto</span>,  
+      <span style="color:#16a085; font-weight:900;">me ducho</span>.
+      Luego, a las <span style="color:#2980b9; font-weight:900;">nueve y media</span>,  
+      <span style="color:#16a085; font-weight:900;">me visto</span> con calma.
+      <br><br>
+
+      🍞 A las <span style="color:#2980b9; font-weight:900;">diez en punto</span>,  
+      <span style="color:#16a085; font-weight:900;">desayuno</span>.
+      Me gusta desayunar tranquilo porque así  
+      <span style="color:#8e44ad; font-weight:900;">empiezo bien el día</span>.
+      <br><br>
+
+      🚶‍♂️ Más tarde, a las <span style="color:#2980b9; font-weight:900;">once y cinco</span>,  
+      <span style="color:#16a085; font-weight:900;">salgo de casa</span>.
+      Camino un poco y voy a mi actividad.
+      <br><br>
+
+      🍽️ <span style="color:#f39c12; font-weight:900;">Al mediodía</span>,  
+      a las <span style="color:#2980b9; font-weight:900;">doce en punto</span>,  
+      <span style="color:#16a085; font-weight:900;">almuerzo</span>.
+      Después del almuerzo, descanso un poco.
+      <br><br>
+
+      📚 <span style="color:#f39c12; font-weight:900;">Por la tarde</span>,  
+      a la <span style="color:#2980b9; font-weight:900;">una en punto</span>,  
+      <span style="color:#16a085; font-weight:900;">empiezo a estudiar</span>.
+      Estudio con calma y  
+      <span style="color:#8e44ad; font-weight:900;">repito lo que aprendo</span>.
+      <br><br>
+
+      💧 A las <span style="color:#2980b9; font-weight:900;">tres y veinte</span>,  
+      <span style="color:#16a085; font-weight:900;">hago una pausa</span>.
+      Bebo agua, respiro y vuelvo a concentrarme.
+      <br><br>
+
+      ✅ A las <span style="color:#2980b9; font-weight:900;">cinco menos cuarto</span>,  
+      <span style="color:#16a085; font-weight:900;">termino</span> mis actividades.
+      Me siento bien porque trabajé con esfuerzo.
+      <br><br>
+
+      🌙 <span style="color:#f39c12; font-weight:900;">Por la noche</span>,  
+      a las <span style="color:#2980b9; font-weight:900;">ocho en punto</span>,  
+      <span style="color:#16a085; font-weight:900;">ceno</span> con mi familia.
+      Luego, a las <span style="color:#2980b9; font-weight:900;">nueve y media</span>,  
+      <span style="color:#16a085; font-weight:900;">me relajo</span> un poquito.
+      <br><br>
+
+      😴 Finalmente, a las <span style="color:#2980b9; font-weight:900;">diez en punto</span>,  
+      <span style="color:#16a085; font-weight:900;">me acuesto</span>.
+      Apago la luz y digo:  
+      <span style="color:#9b59b6; font-weight:900;">“¡Buenas noches!”</span>
+    </p>
+
+    <div class="hint" style="margin-top:8px; font-size:10pt;">
+      💡 <b>Dica </b> observe las <span style="color:#2980b9; font-weight:900;">horas</span>  
+      y las <span style="color:#16a085; font-weight:900;">acciones</span>.
+    </div>
+
+  </div>
+</div>
+<!-- 🧠 FIM TEXTO — MI RUTINA (EN ESPAÑOL) -->
+
+
+      <!-- =========================
+     (B) DIREITA — ATIVIDADE 2 (BASEADA NA ROTINA DE JUAN)
+     Objetivo: ler e marcar a hora correta (A/B/C)
+     ========================= -->
+<div>
+  <div class="card">
+
+    <!-- ===== INÍCIO: TÍTULO DA ATIVIDADE ===== -->
+    <div class="cardTitle">ATIVIDADE 2 — ROTINA DO JUAN (A/B/C)</div>
+    <!-- ===== FIM: TÍTULO DA ATIVIDADE ===== -->
+
+    <!-- ===== INÍCIO: INSTRUÇÕES ===== -->
+    <p class="actText">
+      Leia com calma e responda com apenas <b>1 letra</b>: <b>A</b>, <b>B</b> ou <b>C</b>.<br>
+      <span style="color:var(--red); font-weight:900;">Dica:</span> procure a ação (verbo) e a hora no texto.
+    </p>
+    <!-- ===== FIM: INSTRUÇÕES  ===== -->
+
+    <!-- =====================================================
+     INÍCIO: ENUNCIADOS (8 PERGUNTAS)
+     - Baseado na rotina de Juan
+     - Alternativas em NÚMEROS ( correspondência escrita ↔ número)
+     ===================================================== -->
+<div style="margin-top:10px; font-size:9pt; font-weight:900; line-height:1.3;">
+
+  <!-- Q1 -->
+  1) Juan <b>cena</b>…<br>
+  A) <b>21:30</b> &nbsp; B) <b>22:00</b> &nbsp; C) <b>20:00</b><br><br>
+
+  <!-- Q2 -->
+  2) Juan <b>se acuesta</b>…<br>
+  A) <b>22:00</b> &nbsp; B) <b>08:30</b> &nbsp; C) <b>11:05</b><br><br>
+
+  <!-- Q3 -->
+  3) Juan <b>sale de casa</b>…<br>
+  A) <b>12:00</b> &nbsp; B) <b>11:05</b> &nbsp; C) <b>15:20</b><br><br>
+
+  <!-- Q4 -->
+  4) Juan <b>desayuna</b>…<br>
+  A) <b>10:00</b> &nbsp; B) <b>09:15</b> &nbsp; C) <b>13:00</b><br><br>
+
+  <!-- Q5 -->
+  5) Juan <b>empieza a estudiar</b>…<br>
+  A) <b>15:20</b> &nbsp; B) <b>13:00</b> &nbsp; C) <b>12:00</b><br><br>
+
+  <!-- Q6 -->
+  6) Juan <b>se ducha</b>…<br>
+  A) <b>09:30</b> &nbsp; B) <b>09:15</b> &nbsp; C) <b>20:00</b><br><br>
+
+  <!-- Q7 -->
+  7) Juan <b>se despierta</b>…<br>
+  A) <b>09:30</b> &nbsp; B) <b>08:00</b> &nbsp; C) <b>08:30</b><br><br>
+
+  <!-- Q8 -->
+  8) Juan <b>hace una pausa</b>…<br>
+  A) <b>16:45</b> &nbsp; B) <b>15:20</b> &nbsp; C) <b>12:00</b><br>
+
+</div>
+<!-- =====================================================
+     FIM: ENUNCIADOS (8 PERGUNTAS)
+     ===================================================== -->
+
+
+    <!-- =====================================================
+         INÍCIO: INPUTS (A/B/C)
+         - Cada linha: número + campo + botão OK
+         - IDs seguem o padrão: boxB1..boxB8, inpB1..inpB8, msgB1..msgB8
+         ===================================================== -->
+    <div class="answers twoCols" style="margin-top:10px;">
+
+
+      <!-- ===== INÍCIO INPUT Q1 ===== -->
+      <div id="boxB1">
+        <div class="ansRow" style="grid-template-columns: 54px 1fr auto;">
+          <span class="trTag">1)</span>
+          <input id="inpB1" class="answerInput" autocomplete="off" placeholder="A / B / C">
+          <button class="answerBtn" type="button" onclick="checkB(1)">OK</button>
+        </div>
+        <div class="answerMsg" id="msgB1"></div>
+      </div>
+      <!-- ===== FIM INPUT Q1 ===== -->
+
+      <!-- ===== INÍCIO INPUT Q2 ===== -->
+      <div id="boxB2">
+        <div class="ansRow" style="grid-template-columns: 54px 1fr auto;">
+          <span class="trTag">2)</span>
+          <input id="inpB2" class="answerInput" autocomplete="off" placeholder="A / B / C">
+          <button class="answerBtn" type="button" onclick="checkB(2)">OK</button>
+        </div>
+        <div class="answerMsg" id="msgB2"></div>
+      </div>
+      <!-- ===== FIM INPUT Q2 ===== -->
+
+      <!-- ===== INÍCIO INPUT Q3 ===== -->
+      <div id="boxB3">
+        <div class="ansRow" style="grid-template-columns: 54px 1fr auto;">
+          <span class="trTag">3)</span>
+          <input id="inpB3" class="answerInput" autocomplete="off" placeholder="A / B / C">
+          <button class="answerBtn" type="button" onclick="checkB(3)">OK</button>
+        </div>
+        <div class="answerMsg" id="msgB3"></div>
+      </div>
+      <!-- ===== FIM INPUT Q3 ===== -->
+
+      <!-- ===== INÍCIO INPUT Q4 ===== -->
+      <div id="boxB4">
+        <div class="ansRow" style="grid-template-columns: 54px 1fr auto;">
+          <span class="trTag">4)</span>
+          <input id="inpB4" class="answerInput" autocomplete="off" placeholder="A / B / C">
+          <button class="answerBtn" type="button" onclick="checkB(4)">OK</button>
+        </div>
+        <div class="answerMsg" id="msgB4"></div>
+      </div>
+      <!-- ===== FIM INPUT Q4 ===== -->
+
+      <!-- ===== INÍCIO INPUT Q5 ===== -->
+      <div id="boxB5">
+        <div class="ansRow" style="grid-template-columns: 54px 1fr auto;">
+          <span class="trTag">5)</span>
+          <input id="inpB5" class="answerInput" autocomplete="off" placeholder="A / B / C">
+          <button class="answerBtn" type="button" onclick="checkB(5)">OK</button>
+        </div>
+        <div class="answerMsg" id="msgB5"></div>
+      </div>
+      <!-- ===== FIM INPUT Q5 ===== -->
+
+      <!-- ===== INÍCIO INPUT Q6 ===== -->
+      <div id="boxB6">
+        <div class="ansRow" style="grid-template-columns: 54px 1fr auto;">
+          <span class="trTag">6)</span>
+          <input id="inpB6" class="answerInput" autocomplete="off" placeholder="A / B / C">
+          <button class="answerBtn" type="button" onclick="checkB(6)">OK</button>
+        </div>
+        <div class="answerMsg" id="msgB6"></div>
+      </div>
+      <!-- ===== FIM INPUT Q6 ===== -->
+
+      <!-- ===== INÍCIO INPUT Q7 ===== -->
+      <div id="boxB7">
+        <div class="ansRow" style="grid-template-columns: 54px 1fr auto;">
+          <span class="trTag">7)</span>
+          <input id="inpB7" class="answerInput" autocomplete="off" placeholder="A / B / C">
+          <button class="answerBtn" type="button" onclick="checkB(7)">OK</button>
+        </div>
+        <div class="answerMsg" id="msgB7"></div>
+      </div>
+      <!-- ===== FIM INPUT Q7 ===== -->
+
+      <!-- ===== INÍCIO INPUT Q8 ===== -->
+      <div id="boxB8">
+        <div class="ansRow" style="grid-template-columns: 54px 1fr auto;">
+          <span class="trTag">8)</span>
+          <input id="inpB8" class="answerInput" autocomplete="off" placeholder="A / B / C">
+          <button class="answerBtn" type="button" onclick="checkB(8)">OK</button>
+        </div>
+        <div class="answerMsg" id="msgB8"></div>
+      </div>
+      <!-- ===== FIM INPUT Q8 ===== -->
+
+    </div>
+    <!-- =====================================================
+         FIM: INPUTS (A/B/C)
+         ===================================================== -->
+
+    <!-- ===== INÍCIO: MINI-LEMBRETE  ===== -->
+    <div class="hint" style="margin-top:10px;">
+      💡 Se errar, tente de novo. Você consegue! ✅
+    </div>
+    <!-- ===== FIM: MINI-LEMBRETE  ===== -->
+
+  </div>
+    <!-- ===== FIM COLUNAS (PÁGINA 2) ===== -->
+    </div>
+
+  <!-- ===== FIM CONTENT (PÁGINA 2) ===== -->
+  </div>
+</section>
+<!-- ===== FIM PÁGINA 2 ===== -->
+
+
+
+  <!-- =====================================================
+     ✅✅✅ PÁGINA 3 — VÍDEO (2 COLUNAS) + 14 RESPOSTAS
+     Comando: Escucha el horario de Jenny y escribe las horas al lugar correcto.
+     ===================================================== -->
+<!-- ===== INÍCIO PÁGINA 3 ===== -->
+<section class="page" aria-label="Página 3 — Video de Jenny y respuestas">
+  <div class="content">
+
+    <!-- ===== INÍCIO CABEÇALHO ===== -->
+    <div class="titleRow">
+      <div class="bncc" style="padding-right:26mm;">AULA 3</div>
+      <div class="centerTitle">ACTIVIDAD 3 — VIDEO (JENNY)</div>
+      <div class="bncc" style="padding-right:2mm;"></div>
+    </div>
+
+    <div class="bars">
+      <div class="bar"></div><div style="width:12px;"></div><div class="bar"></div>
+    </div>
+    <!-- ===== FIM CABEÇALHO ===== -->
+
+    <!-- =====================================================
+         INÍCIO GRID (mantém padrão Falange com .cols)
+         Vamos usar cards span2 (ocupam 2 colunas)
+         ===================================================== -->
+    <div class="cols">
+
+      <!-- =====================================================
+           INÍCIO CARD 1 — VÍDEO CENTRAL (2 COLUNAS)
+           ===================================================== -->
+      <div class="span2">
+        <div class="card">
+
+          <!-- ===== INÍCIO COMANDO (ES) ===== -->
+          
+          <p class="actText" style="text-align:center; font-weight:900; line-height:1.35;">
+            <span style="color:var(--violet);">Escucha el horario de <b>Jenny</b></span>
+            y <span style="color:var(--blue);">escribe las horas</span>
+            <span style="color:var(--red);">al lugar correcto</span>.
+          </p>
+          <!-- ===== FIM COMANDO (ES) ===== -->
+
+          <!-- ===== INÍCIO VÍDEO (MP4 LOCAL) ===== -->
+          <div class="videoFrame" aria-label="Vídeo de Jenny">
+            <video class="videoEl" controls preload="metadata">
+              <source src="video-jheny-aula4.mp4" type="video/mp4">
+              Seu navegador não suporta vídeo HTML5.
+            </video>
+          </div>
+          <!-- ===== FIM VÍDEO (MP4 LOCAL) ===== -->
+
+          
+
+        </div>
+      </div>
+      <!-- =====================================================
+           FIM CARD 1 — VÍDEO CENTRAL
+           ===================================================== -->
+
+      <!-- =====================================================
+           INÍCIO CARD 2 — 14 CAIXAS (RESPOSTAS)
+           - Ocupa 2 colunas para ficar amplo e centralizado
+           ===================================================== -->
+      <div class="span2">
+        <div class="card">
+
+          
+
+          <p class="actText" style="text-align:center;">
+            Escribe la hora en números: <b>HH:MM</b> (ej.: <b>08:30</b>).
+          </p>
+
+          <!-- ===== INÍCIO: LISTA DE RESPOSTAS (14) ===== -->
+          <div class="answers twoCols" style="margin-top:10px;">
+
+
+            <!-- DICA: IDs seguem padrão: boxV1..boxV14 / inpV1..inpV14 / msgV1..msgV14 -->
+
+            <!-- 1 -->
+            <div id="boxV1"><div class="ansRow" style="grid-template-columns: 60px 1fr auto;">
+              <span class="trTag">1)</span>
+              <input id="inpV1" class="answerInput" autocomplete="off" placeholder="LUNES 1">
+              <button class="answerBtn" type="button" onclick="checkV(1)">OK</button>
+            </div><div class="answerMsg" id="msgV1"></div></div>
+
+            <!-- 2 -->
+            <div id="boxV2"><div class="ansRow" style="grid-template-columns: 60px 1fr auto;">
+              <span class="trTag">2)</span>
+              <input id="inpV2" class="answerInput" autocomplete="off" placeholder="LUNES 2">
+              <button class="answerBtn" type="button" onclick="checkV(2)">OK</button>
+            </div><div class="answerMsg" id="msgV2"></div></div>
+
+            <!-- 3 -->
+            <div id="boxV3"><div class="ansRow" style="grid-template-columns: 60px 1fr auto;">
+              <span class="trTag">3)</span>
+              <input id="inpV3" class="answerInput" autocomplete="off" placeholder="MARTES 1">
+              <button class="answerBtn" type="button" onclick="checkV(3)">OK</button>
+            </div><div class="answerMsg" id="msgV3"></div></div>
+
+            <!-- 4 -->
+            <div id="boxV4"><div class="ansRow" style="grid-template-columns: 60px 1fr auto;">
+              <span class="trTag">4)</span>
+              <input id="inpV4" class="answerInput" autocomplete="off" placeholder="MARTES 2">
+              <button class="answerBtn" type="button" onclick="checkV(4)">OK</button>
+            </div><div class="answerMsg" id="msgV4"></div></div>
+
+            <!-- 5 -->
+            <div id="boxV5"><div class="ansRow" style="grid-template-columns: 60px 1fr auto;">
+              <span class="trTag">5)</span>
+              <input id="inpV5" class="answerInput" autocomplete="off" placeholder="MIÉRCOLES 1">
+              <button class="answerBtn" type="button" onclick="checkV(5)">OK</button>
+            </div><div class="answerMsg" id="msgV5"></div></div>
+
+            <!-- 6 -->
+            <div id="boxV6"><div class="ansRow" style="grid-template-columns: 60px 1fr auto;">
+              <span class="trTag">6)</span>
+              <input id="inpV6" class="answerInput" autocomplete="off" placeholder="MIÉRCOLES 2">
+              <button class="answerBtn" type="button" onclick="checkV(6)">OK</button>
+            </div><div class="answerMsg" id="msgV6"></div></div>
+
+            <!-- 7 -->
+            <div id="boxV7"><div class="ansRow" style="grid-template-columns: 60px 1fr auto;">
+              <span class="trTag">7)</span>
+              <input id="inpV7" class="answerInput" autocomplete="off" placeholder="JUEVES 1">
+              <button class="answerBtn" type="button" onclick="checkV(7)">OK</button>
+            </div><div class="answerMsg" id="msgV7"></div></div>
+
+            <!-- 8 -->
+            <div id="boxV8"><div class="ansRow" style="grid-template-columns: 60px 1fr auto;">
+              <span class="trTag">8)</span>
+              <input id="inpV8" class="answerInput" autocomplete="off" placeholder="JUEVES 2">
+              <button class="answerBtn" type="button" onclick="checkV(8)">OK</button>
+            </div><div class="answerMsg" id="msgV8"></div></div>
+
+            <!-- 9 -->
+            <div id="boxV9"><div class="ansRow" style="grid-template-columns: 60px 1fr auto;">
+              <span class="trTag">9)</span>
+              <input id="inpV9" class="answerInput" autocomplete="off" placeholder="VIERNES 1">
+              <button class="answerBtn" type="button" onclick="checkV(9)">OK</button>
+            </div><div class="answerMsg" id="msgV9"></div></div>
+
+            <!-- 10 -->
+            <div id="boxV10"><div class="ansRow" style="grid-template-columns: 60px 1fr auto;">
+              <span class="trTag">10)</span>
+              <input id="inpV10" class="answerInput" autocomplete="off" placeholder="VIERNES 2">
+              <button class="answerBtn" type="button" onclick="checkV(10)">OK</button>
+            </div><div class="answerMsg" id="msgV10"></div></div>
+
+            <!-- 11 -->
+            <div id="boxV11"><div class="ansRow" style="grid-template-columns: 60px 1fr auto;">
+              <span class="trTag">11)</span>
+              <input id="inpV11" class="answerInput" autocomplete="off" placeholder="SÁBADO 1">
+              <button class="answerBtn" type="button" onclick="checkV(11)">OK</button>
+            </div><div class="answerMsg" id="msgV11"></div></div>
+
+            <!-- 12 -->
+            <div id="boxV12"><div class="ansRow" style="grid-template-columns: 60px 1fr auto;">
+              <span class="trTag">12)</span>
+              <input id="inpV12" class="answerInput" autocomplete="off" placeholder="SÁBADO 2">
+              <button class="answerBtn" type="button" onclick="checkV(12)">OK</button>
+            </div><div class="answerMsg" id="msgV12"></div></div>
+
+            <!-- 13 -->
+            <div id="boxV13"><div class="ansRow" style="grid-template-columns: 60px 1fr auto;">
+              <span class="trTag">13)</span>
+              <input id="inpV13" class="answerInput" autocomplete="off" placeholder="DOMINGO 1">
+              <button class="answerBtn" type="button" onclick="checkV(13)">OK</button>
+            </div><div class="answerMsg" id="msgV13"></div></div>
+
+            <!-- 14 -->
+            <div id="boxV14"><div class="ansRow" style="grid-template-columns: 60px 1fr auto;">
+              <span class="trTag">14)</span>
+              <input id="inpV14" class="answerInput" autocomplete="off" placeholder="DOMINGO 2">
+              <button class="answerBtn" type="button" onclick="checkV(14)">OK</button>
+            </div><div class="answerMsg" id="msgV14"></div></div>
+
+          </div>
+          <!-- ===== FIM: LISTA DE RESPOSTAS (14) ===== -->
+
+          <div class="hint" style="margin-top:10px;">
+            ✅ Assista, pause e preencha. Ao acertar tudo, você segue.
+          </div>
+
+        </div>
+      </div>
+      <!-- =====================================================
+           FIM CARD 2 — 14 CAIXAS
+           ===================================================== -->
+
+    </div>
+    <!-- =====================================================
+         FIM GRID
+         ===================================================== -->
+
+  </div>
+</section>
+<!-- ===== FIM PÁGINA 3 ===== -->
+
+
+
+  
+
+</div><!-- /wrap book -->
+
+<script>
+/* =========================================================
+   ✅ 0) FUNÇÕES DE NORMALIZAÇÃO ( friendly)
+   - aceita sem acento, sem pontuação, espaços extras
+   ========================================================= */
+function stripAccents(s){
+  return (s || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+function normalizeText(s){
+  return stripAccents(s)
+    .toUpperCase()
+    .trim()
+    .replace(/[^\w\s:]/g, " ")
+    .replace(/\s+/g, " ");
+}
+
+/* =========================================================
+   ✅ 1) ATIVIDADE 1 — ÁUDIO (A1)
+   - valida frases simples de horas (fácil)
+   ========================================================= */
+/* =========================================================
+   ✅ GABARITO — ATIVIDADE 1 (ÁUDIOS REAIS)
+   - Cada áudio corresponde a um horário específico
+   - A validação é exata (depois da normalização)
+   ========================================================= */
+const expectedById = {
+  1: normalizeText("ES LA MEDIANOCHE Y MEDIA"),                 // 00:30
+  2: normalizeText("SON LAS TRES Y VEINTIOCHO"),                // 03:28
+  3: normalizeText("SON LAS SIETE HORAS Y CINCUENTA Y OCHO MINUTOS"),         // 07:58
+  4: normalizeText("SON LAS ONCE HORAS MENOS VEINTITRES MINUTOS"),           // 10:37
+  5: normalizeText("ES LA UNA HORA MENOS QUINCE MINUTOS"),          // 12:45
+  6: normalizeText("SON LAS DIECISEIS HORAS Y DIECIOCHO MINUTOS"),            // 16:18
+  7: normalizeText("SON LAS DIECINUEVE HORAS EN PUNTO"),              // 19:00
+  8: normalizeText("SON LAS VEINTIDOS HORAS MENOS DIECISIETE MINUTOS")       // 21:43
+};
+
+
+function playAudio(id){
+  const a = document.getElementById("a"+id);
+  if (a) { a.currentTime = 0; a.play(); }
+  const box = document.getElementById("boxA"+id);
+  const inp = document.getElementById("inpA"+id);
+  if (box && inp && !box.classList.contains("is-right")){
+    setTimeout(()=>inp.focus(), 120);
+  }
+}
+
+function checkAudio(id){
+  const box = document.getElementById("boxA"+id);
+  const inp = document.getElementById("inpA"+id);
+  const msg = document.getElementById("msgA"+id);
+  if (!box || !inp || !msg) return;
+  if (box.classList.contains("is-right")) return;
+
+  const expected = expectedById[id];
+  const got = normalizeText(inp.value);
+
+  if (got === expected){
+    box.classList.remove("is-wrong");
+    box.classList.add("is-right");
+    msg.textContent = "✅ ACERTOU! SALVO.";
+    msg.style.color = "#3aa0e6";
+    inp.disabled = true;
+    inp.blur();
+    maybeFinish();
+  } else {
+    box.classList.remove("is-right");
+    box.classList.add("is-wrong");
+    msg.textContent = "❌ TENTE DE NOVO!";
+    msg.style.color = "#d94b3a";
+    inp.focus();
+    inp.select();
+  }
+}
+
+/* ENTER = OK na ATIVIDADE 1 */
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  const el = document.activeElement;
+  if (!el || !el.id) return;
+
+  if (el.id.startsWith("inpA")){
+    e.preventDefault();
+    const id = parseInt(el.id.replace("inpA",""), 10);
+    if (id >= 1 && id <= 8) checkAudio(id);
+  }
+});
+
+/* =========================================================
+   ✅ 2) ATIVIDADE 2 — A/B/C (B1) — ROTINA DO JUAN
+   GABARITO:
+   1) ceno -> oito en ponto  => C
+   2) me acuesto -> diez en punto => A
+   3) salgo de casa -> once y cinco => B
+   4) desayuno -> diez en punto => A
+   5) empiezo a estudiar -> una en punto => B
+   6) me ducho -> nueve y cuarto => B
+   7) me despierto -> ocho y media => C
+   8) hago una pausa -> tres y veinte => B
+   ========================================================= */
+const expectedB = {
+  1:"C",
+  2:"A",
+  3:"B",
+  4:"A",
+  5:"B",
+  6:"B",
+  7:"C",
+  8:"B"
+};
+
+function normABC(s){
+  return (s || "").toUpperCase().trim().replace(/[^ABC]/g,"").slice(0,1);
+}
+function checkB(n){
+  const box = document.getElementById("boxB"+n);
+  const inp = document.getElementById("inpB"+n);
+  const msg = document.getElementById("msgB"+n);
+  if(!box || !inp || !msg) return;
+  if(box.classList.contains("is-right")) return;
+
+  const got = normABC(inp.value);
+  const exp = expectedB[n];
+
+  if(got === exp){
+    box.classList.remove("is-wrong");
+    box.classList.add("is-right");
+    msg.textContent = "✅ ACERTOU!";
+    msg.style.color = "#3aa0e6";
+    inp.disabled = true;
+    inp.blur();
+    maybeFinish();
+  }else{
+    box.classList.remove("is-right");
+    box.classList.add("is-wrong");
+    msg.textContent = "❌ TENTE DE NOVO (A/B/C).";
+    msg.style.color = "#d94b3a";
+    inp.focus();
+    inp.select();
+  }
+}
+
+/* ENTER = OK na ATIVIDADE 2 */
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  const el = document.activeElement;
+  if (!el || !el.id) return;
+
+  if (el.id.startsWith("inpB")){
+    e.preventDefault();
+    const n = parseInt(el.id.replace("inpB",""), 10);
+    if (n >= 1 && n <= 8) checkB(n);
+
+  }
+});
+
+/* =========================================================
+   ✅ PÁGINA 3 — VÍDEO DA JENNY (V1..V14)
+   - Formato aceito: HH:MM (ex.: 08:30)
+   - Gabarito editável: você preenche conforme o vídeo
+   ========================================================= */
+
+function normTimeHHMM(s){
+  return (s || "")
+    .trim()
+    .replace(/\s+/g,"")
+    .replace(",",":")
+    .slice(0,5);
+}
+
+/* ✅ EDITAR AQUI: coloque as 14 horas exatas do vídeo */
+/* 🔧 GABARITO — ATIVIDADE 3 (VÍDEO DA JENNY) */
+const expectedV = {
+  1:  "07:30",
+  2:  "17:30",
+  3:  "16:00",
+  4:  "22:45",
+  5:  "12:00",
+  6:  "14:15",
+  7:  "14:30",
+  8:  "19:30",
+  9:  "10:00",
+  10: "22:00",
+  11: "11:25",
+  12: "18:40",
+  13: "08:30",
+  14: "00:00"
+};
+
+
+function checkV(n){
+  const box = document.getElementById("boxV"+n);
+  const inp = document.getElementById("inpV"+n);
+  const msg = document.getElementById("msgV"+n);
+  if(!box || !inp || !msg) return;
+  if(box.classList.contains("is-right")) return;
+
+  const got = normTimeHHMM(inp.value);
+  const exp = expectedV[n];
+
+  if(got === exp){
+    box.classList.remove("is-wrong");
+    box.classList.add("is-right");
+    msg.textContent = "✅ ACERTOU!";
+    msg.style.color = "#3aa0e6";
+    inp.disabled = true;
+    inp.blur();
+    maybeFinish();
+  }else{
+    box.classList.remove("is-right");
+    box.classList.add("is-wrong");
+    msg.textContent = "❌ TENTE DE NOVO (ex.: 08:30).";
+    msg.style.color = "#d94b3a";
+    inp.focus();
+    inp.select();
+  }
+}
+
+/* ENTER = OK na PÁGINA 3 (VÍDEO) */
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  const el = document.activeElement;
+  if (!el || !el.id) return;
+
+  if (el.id.startsWith("inpV")){
+    e.preventDefault();
+    const n = parseInt(el.id.replace("inpV",""), 10);
+    if (n >= 1 && n <= 14) checkV(n);
+  }
+});
+
+
+/* =========================================================
+   ✅ 4) ATIVIDADE 4 — HORAS (D1) — responde com número
+   ========================================================= */
+const expectedD = {
+  1:"07:00",
+  2:"09:00",
+  3:"12:00",
+  4:"22:00"
+};
+function normHour(s){
+  return (s || "").trim().replace(/\s+/g,"").replace(",",":");
+}
+function checkD(n){
+  const box = document.getElementById("boxD"+n);
+  const inp = document.getElementById("inpD"+n);
+  const msg = document.getElementById("msgD"+n);
+  if(!box || !inp || !msg) return;
+  if(box.classList.contains("is-right")) return;
+
+  const got = normHour(inp.value);
+  const exp = expectedD[n];
+
+  if(got === exp){
+    box.classList.remove("is-wrong");
+    box.classList.add("is-right");
+    msg.textContent = "✅ ACERTOU!";
+    msg.style.color = "#3aa0e6";
+    inp.disabled = true;
+    inp.blur();
+    maybeFinish();
+  }else{
+    box.classList.remove("is-right");
+    box.classList.add("is-wrong");
+    msg.textContent = "❌ TENTE DE NOVO (ex.: 07:00).";
+    msg.style.color = "#d94b3a";
+    inp.focus();
+    inp.select();
+  }
+}
+
+/* ENTER = OK na ATIVIDADE 4 */
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  const el = document.activeElement;
+  if (!el || !el.id) return;
+
+  if (el.id.startsWith("inpD")){
+    e.preventDefault();
+    const n = parseInt(el.id.replace("inpD",""), 10);
+    if (n >= 1 && n <= 4) checkD(n);
+  }
+});
+
+/* =========================================================
+   ✅ 5) ATIVIDADE 5 — FRASES EM ESPANHOL (E1)
+   - aqui a validação é “fácil” (sem y/menos)
+   ========================================================= */
+const expectedE = {
+  1: normalizeText("SON LAS SIETE"),
+  2: normalizeText("SON LAS DIECISEIS"),
+  3: normalizeText("SON LAS TRECE"),
+  4: normalizeText("SON LAS VEINTIUNA")
+};
+/* Observação : se quiser, você pode trocar pelos formatos mais simples:
+   16:00 -> SON LAS CUATRO (de la tarde) / etc.
+   Eu mantive “16 / 13 / 21” porque é Ensino Médio, mas ainda bem “limpo”.
+*/
+function checkE(n){
+  const box = document.getElementById("boxE"+n);
+  const inp = document.getElementById("inpE"+n);
+  const msg = document.getElementById("msgE"+n);
+  if(!box || !inp || !msg) return;
+  if(box.classList.contains("is-right")) return;
+
+  const got = normalizeText(inp.value);
+  const exp = expectedE[n];
+
+  if(got === exp){
+    box.classList.remove("is-wrong");
+    box.classList.add("is-right");
+    msg.textContent = "✅ ACERTOU!";
+    msg.style.color = "#3aa0e6";
+    inp.disabled = true;
+    inp.blur();
+    maybeFinish();
+  }else{
+    box.classList.remove("is-right");
+    box.classList.add("is-wrong");
+    msg.textContent = "❌ TENTE DE NOVO (ex.: SON LAS SIETE).";
+    msg.style.color = "#d94b3a";
+    inp.focus();
+    inp.select();
+  }
+}
+
+/* ENTER = OK na ATIVIDADE 5 */
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  const el = document.activeElement;
+  if (!el || !el.id) return;
+
+  if (el.id.startsWith("inpE")){
+    e.preventDefault();
+    const n = parseInt(el.id.replace("inpE",""), 10);
+    if (n >= 1 && n <= 4) checkE(n);
+  }
+});
+
+/* =========================================================
+   ✅ 6) REGISTRO + CERTIFICADO (mesmo padrão das suas)
+   ========================================================= */
+let student = null;
+let certShown = false;
+
+function saveStudent(){
+  const name = document.getElementById("studentName").value.trim();
+  const turma = document.getElementById("studentClass").value.trim();
+  const escola = document.getElementById("studentSchool").value.trim();
+
+  if(!name || !turma || !escola){
+    alert("Preencha NOME, TURMA e ESCOLA!");
+    return;
+  }
+
+  student = { name, turma, escola };
+  document.getElementById("studentRegister").style.display = "none";
+  document.getElementById("book").style.display = "flex";
+}
+
+function allCompleted(){
+  const a1Done = document.querySelectorAll(
+    "#boxA1.is-right, #boxA2.is-right, #boxA3.is-right, #boxA4.is-right, " +
+    "#boxA5.is-right, #boxA6.is-right, #boxA7.is-right, #boxA8.is-right"
+  ).length === 8;
+
+  const a2Done = document.querySelectorAll(
+    "#boxB1.is-right, #boxB2.is-right, #boxB3.is-right, #boxB4.is-right, " +
+    "#boxB5.is-right, #boxB6.is-right, #boxB7.is-right, #boxB8.is-right"
+  ).length === 8;
+
+  const a3Done = document.querySelectorAll(
+    "#boxV1.is-right, #boxV2.is-right, #boxV3.is-right, #boxV4.is-right, #boxV5.is-right, " +
+    "#boxV6.is-right, #boxV7.is-right, #boxV8.is-right, #boxV9.is-right, #boxV10.is-right, " +
+    "#boxV11.is-right, #boxV12.is-right, #boxV13.is-right, #boxV14.is-right"
+  ).length === 14;
+
+  /* ✅ ESSA LINHA É O QUE ESTAVA FALTANDO */
+  return a1Done && a2Done && a3Done;
+}
+
+
+function maybeFinish(){
+  if(certShown) return;
+  if(!student) return;
+  if(!allCompleted()) return;
+  certShown = true;
+  showCertificate();
+}
+
+function showCertificate(){
+  const now = new Date();
+  const date = now.toLocaleDateString("pt-BR");
+  const time = now.toLocaleTimeString("pt-BR");
+
+  document.getElementById("certName").textContent  = student.name;
+  document.getElementById("certTurma").textContent = student.turma;
+  document.getElementById("certEscola").textContent= student.escola;
+  document.getElementById("certData").textContent  = date;
+  document.getElementById("certHora").textContent  = time;
+
+  document.getElementById("certOverlay").style.display = "flex";
+}
+
+function closeCertificate(){
+  document.getElementById("certOverlay").style.display = "none";
+}
+
+/* =========================================================
+   ✅ RELÓGIO INTERATIVO — Página 1
+   - sliders controlam ponteiros
+   - VER HORA abre overlay central e fala em espanhol
+   ========================================================= */
+
+let clockMode = "Y"; // "Y" (padrão) ou "MENOS"
+let lastClockSpeech = { es:"", pt:"", esY:"", esMinus:"", h:0, m:0 };
+
+function pad2(n){ return String(n).padStart(2,"0"); }
+
+function updateClockFromSliders(){
+  const h = parseInt(document.getElementById("clkHour").value, 10);
+  const m = parseInt(document.getElementById("clkMin").value, 10);
+
+  document.getElementById("clkHourTxt").textContent = pad2(h);
+  document.getElementById("clkMinTxt").textContent  = pad2(m);
+
+  // ângulos:
+  // minuto: 0..59 -> 0..354 (6 graus por minuto)
+  // hora: depende do minuto também (30 graus por hora + 0.5 por minuto)
+  const minAngle  = m * 6;
+  const hourAngle = (h % 12) * 30 + (m * 0.5);
+
+  const minHand  = document.getElementById("minHand");
+  const hourHand = document.getElementById("hourHand");
+
+  if(minHand)  minHand.setAttribute("transform", `rotate(${minAngle} 100 100)`);
+  if(hourHand) hourHand.setAttribute("transform", `rotate(${hourAngle} 100 100)`);
+}
+
+/* Botão: AGORA */
+function setClockNow(){
+  const now = new Date();
+  const h = now.getHours();
+  const m = now.getMinutes();
+
+  document.getElementById("clkHour").value = h;
+  document.getElementById("clkMin").value  = m;
+  updateClockFromSliders();
+}
+
+/* Converte hora/minuto para frase simples em espanhol */
+function timeToSpanish(h, m){
+  // formato simples e lúdico:
+  // 1:00 -> ES LA UNA EN PUNTO
+  // 2:00 -> SON LAS DOS EN PUNTO
+  // 07:15 -> SON LAS SIETE Y QUINCE
+  // 07:30 -> SON LAS SIETE Y TREINTA
+  // 07:05 -> SON LAS SIETE Y CINCO
+  // (sem “menos” por enquanto — fácil)
+  const hourWord = hourToWords(h);
+  let start = (h % 12 === 1) ? "ES LA" : "SON LAS";
+
+  if(m === 0){
+    return `${start} ${hourWord} EN PUNTO`;
+  }
+
+  const minWord = minuteToWords(m);
+  return `${start} ${hourWord} Y ${minWord}`;
+}
+
+/* Apoio: hora em palavras (1..12) */
+function hourToWords(h){
+  const map = {
+    0:"DOCE", 1:"UNA", 2:"DOS", 3:"TRES", 4:"CUATRO", 5:"CINCO", 6:"SEIS",
+    7:"SIETE", 8:"OCHO", 9:"NUEVE", 10:"DIEZ", 11:"ONCE", 12:"DOCE"
+  };
+  return map[h % 12];
+}
+
+/* Apoio: minuto em palavras (simples) */
+function minuteToWords(m){
+  const base = {
+    5:"CINCO", 10:"DIEZ", 15:"QUINCE", 20:"VEINTE", 25:"VEINTICINCO", 30:"TREINTA",
+    35:"TREINTA Y CINCO", 40:"CUARENTA", 45:"CUARENTA Y CINCO", 50:"CINCUENTA", 55:"CINCUENTA Y CINCO"
+  };
+  if(base[m]) return base[m];
+
+  // para minutos fora dos múltiplos de 5, fala como número (mais fácil que escrever extenso)
+  // Ex.: 07:23 -> "VEINTITRÉS"
+  // (speechSynthesis fala bem; no texto PT eu mostro apenas o número)
+  return String(m);
+}
+
+/* =========================================================
+   ✅ NOVO: forma “MENOS” (subtração) — muito usada quando m > 30
+   Ex.: 02:45 -> SON LAS TRES MENOS CUARTO
+   Obs.: Para, quando m <= 30, mantemos a forma “Y” (mais simples).
+   ========================================================= */
+function timeToSpanishMinus(h, m){
+  if(m === 0){
+    return timeToSpanish(h, 0); // EN PUNTO
+  }
+
+  // Se ainda não passou de 30, devolve a forma “Y” (não complica)
+  if(m <= 30){
+    return timeToSpanish(h, m);
+  }
+
+  const nextH = (h + 1) % 12;             // “próxima hora” (para o MENOS)
+  const hourWord = hourToWords(nextH);
+  const start = (nextH % 12 === 1) ? "ES LA" : "SON LAS";
+
+  const rem = 60 - m;                      // minutos que “faltam”
+  let remWord;
+
+  // formas bem comuns
+  if(rem === 15) remWord = "CUARTO";
+  else if(rem === 30) remWord = "MEDIA";
+  else remWord = minuteToWords(rem);       // usa o mesmo dicionário dos minutos
+
+  return `${start} ${hourWord} MENOS ${remWord}`;
+}
+
+/* =========================================================
+   ✅ NOVO: alternar e renderizar (Y / MENOS) no overlay
+   - Não mexe na lógica do relógio, só no texto mostrado/falado
+   ========================================================= */
+function renderClockTexts(){
+  const main = (clockMode === "MENOS") ? lastClockSpeech.esMinus : lastClockSpeech.esY;
+  const alt  = (clockMode === "MENOS") ? lastClockSpeech.esY : lastClockSpeech.esMinus;
+
+  // texto principal + alternativa
+  document.getElementById("clockTextES").textContent = main || "—";
+  document.getElementById("clockTextESAlt").textContent = alt ? (`Otra forma: ${alt}`) : "—";
+
+  // botão ativo
+  const btnY = document.getElementById("modeY");
+  const btnM = document.getElementById("modeMENOS");
+  if(btnY) btnY.classList.toggle("active", clockMode === "Y");
+  if(btnM) btnM.classList.toggle("active", clockMode === "MENOS");
+
+  // o “REPETIR” sempre fala o texto principal
+  lastClockSpeech.es = main;
+}
+
+/* Clicar nos botões do overlay */
+function setClockMode(mode){
+  clockMode = (mode === "MENOS") ? "MENOS" : "Y";
+  renderClockTexts();
+}
+
+
+/* Texto PT de apoio (bem curto) */
+function timeToPortuguese(h, m){
+  return `Hora escolhida: ${pad2(h)}:${pad2(m)}`;
+}
+
+/* Botão: VER HORA -> abre overlay + fala */
+function showClockSpeak(){
+  const h = parseInt(document.getElementById("clkHour").value, 10);
+  const m = parseInt(document.getElementById("clkMin").value, 10);
+
+  // ===== INÍCIO: gera as 2 formas (Y e MENOS) =====
+  const esY     = timeToSpanish(h, m);
+  const esMinus = timeToSpanishMinus(h, m);
+  const pt      = timeToPortuguese(h, m);
+
+  // guarda tudo para o botão REPETIR e para o alternador
+  lastClockSpeech = { es: esY, pt, esY, esMinus, h, m };
+  // ===== FIM: gera as 2 formas (Y e MENOS) =====
+
+  // ===== INÍCIO: escreve o apoio PT (não muda com o modo) =====
+  document.getElementById("clockTextPT").textContent = pt;
+  // ===== FIM: escreve o apoio PT (não muda com o modo) =====
+
+  // ===== INÍCIO: renderiza o texto principal + alternativa conforme modo =====
+  renderClockTexts();
+  // ===== FIM: renderiza o texto principal + alternativa conforme modo =====
+
+  // abre overlay
+  document.getElementById("clockOverlay").style.display = "flex";
+
+  // fala o texto principal (modo atual)
+  speakES(lastClockSpeech.es);
+}
+/* Overlay: voltar */
+function closeClockOverlay(){
+  stopVoice();
+  document.getElementById("clockOverlay").style.display = "none";
+}
+
+/* Overlay: repetir */
+function repeatClock(){
+  if(lastClockSpeech.es) speakES(lastClockSpeech.es);
+}
+
+/* Narrador (tentando voz Google em espanhol quando existir) */
+function speakES(text){
+  stopVoice();
+  if(!("speechSynthesis" in window)) return;
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "es-ES";
+  u.rate = 0.88;  //  mais devagar
+  u.pitch = 1.0;
+
+  // tenta selecionar voz em espanhol (muitas vezes aparece como “Google español” no Chrome)
+  const voices = speechSynthesis.getVoices() || [];
+  const preferred =
+    voices.find(v => /es(-|_)?ES/i.test(v.lang) && /google/i.test(v.name)) ||
+    voices.find(v => /es(-|_)?ES/i.test(v.lang)) ||
+    voices.find(v => /es/i.test(v.lang));
+
+  if(preferred) u.voice = preferred;
+
+  speechSynthesis.speak(u);
+}
+
+/* Parar narrador */
+function stopVoice(){
+  try{ speechSynthesis.cancel(); }catch(e){}
+}
+
+/* Garante que as vozes carreguem */
+if("speechSynthesis" in window){
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+
+/* Inicializa relógio ao carregar */
+window.addEventListener("load", () => {
+  if(document.getElementById("clkHour")) updateClockFromSliders();
+});
+function toggleLowVision(){
+  document.body.classList.toggle("lowVision");
+}
+</script>
+
+</body>
+</html>
